@@ -49,7 +49,8 @@ h1 span{color:var(--ouro)}
   padding:8px 14px;border-radius:999px;background:var(--vidro);border:1px solid var(--borda)}
 .atalhos a:hover,.atalhos a:focus-visible{border-color:var(--ouro);color:var(--ouro);outline:none}
 
-/* Destaque Black */
+/* Destaque dos cursos */
+.black [hidden]{display:none!important}
 .black{position:relative;border-radius:22px;padding:20px;background:var(--ouro);color:var(--roxo-fundo);
   text-decoration:none;display:flex;flex-direction:column;gap:12px;overflow:hidden;
   box-shadow:0 18px 40px rgba(255,207,112,.18)}
@@ -139,23 +140,28 @@ footer b{color:var(--ouro);font-weight:600}
     <a href="#suporte">Suporte</a>
   </nav>
 
-  <a class="black" id="blackpro" href="https://respirepro.net/" data-link="combo-black-friday" target="_blank" rel="noopener">
-    <span class="selo">BlackPRO · até 30/11</span>
-    <h2>TMIPRO + AtualizaPRO no mesmo combo</h2>
-    <p>Os dois cursos e os apps juntos, com o menor preço do ano.</p>
-    <div class="preco"><b>R$ 1.097</b><span>à vista ou 12x de R$ 113,46</span></div>
-    <div class="relogio" id="relogio" aria-label="Tempo até o fim da oferta">
+  <a class="black" id="destaque-cursos" href="https://respirepro.net/?utm_source=instagram&amp;utm_medium=bio&amp;utm_campaign=cursos" data-link="cursos-respirepro" target="_blank" rel="noopener">
+    <span class="selo" data-fase="normal">Cursos RespirePRO</span>
+    <span class="selo" data-fase="dez" hidden>Oferta de fim de ano · até 31/12</span>
+    <h2 data-fase="normal">TMIPRO e AtualizaPRO: escolha o seu curso</h2>
+    <h2 data-fase="dez" hidden>TMIPRO por R$ 997 + 2 meses de KinePRO</h2>
+    <p data-fase="normal">Ciência respiratória direto para o consultório, com o app de cada curso incluso.</p>
+    <p data-fase="dez" hidden>De R$ 1.497 por R$ 997. Curso completo, app TMIPRO e o prontuário KinePRO de bônus.</p>
+    <div class="preco" data-fase="normal"><b>TMIPRO R$ 1.497</b><span>AtualizaPRO R$ 397 · em até 12x</span></div>
+    <div class="preco" data-fase="dez" hidden><b>R$ 997</b><span>à vista ou 12x de R$ 103,11</span></div>
+    <div class="relogio" id="relogio" data-fase="dez" hidden aria-label="Tempo até o fim da oferta">
       <div><b id="r-d">--</b><small>dias</small></div>
       <div><b id="r-h">--</b><small>horas</small></div>
       <div><b id="r-m">--</b><small>min</small></div>
       <div><b id="r-s">--</b><small>seg</small></div>
     </div>
-    <span class="cta">Quero o combo BlackPRO <span aria-hidden="true">→</span></span>
+    <span class="cta" data-fase="normal">Ver os cursos e valores <span aria-hidden="true">→</span></span>
+    <span class="cta" data-fase="dez" hidden>Quero o TMIPRO por R$ 997 <span aria-hidden="true">→</span></span>
   </a>
 
   <section id="cursos" aria-labelledby="t-cursos">
     <h2 class="secao" id="t-cursos">Cursos</h2>
-    <a class="btn principal" href="https://pay.kiwify.com.br/za56NYL" data-link="tmipro" target="_blank" rel="noopener">
+    <a class="btn principal" href="https://respirepro.net/?utm_source=instagram&amp;utm_medium=bio&amp;utm_campaign=tmipro#tmipro" data-link="tmipro" target="_blank" rel="noopener">
       <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v7"/><path d="M12 10c-2 0-3 2-5 2s-3 3-3 6 1 3 3 3 4-2 5-5"/><path d="M12 10c2 0 3 2 5 2s3 3 3 6-1 3-3 3-4-2-5-5"/></svg></span>
       <span class="txt"><b>TMIPRO</b><small>Treinamento Muscular Inspiratório: +90 aulas em 10 módulos, com certificado</small><em class="tag">App incluso</em></span>
       <span class="seta" aria-hidden="true">→</span>
@@ -245,15 +251,20 @@ footer b{color:var(--ouro);font-weight:600}
 </main>
 
 <script>
-// Contagem regressiva do BlackPRO: termina 30/11/2026 às 23:59 (horário de Brasília). Depois disso o bloco some sozinho.
+// Destaque dos cursos: de 15/12 a 31/12/2026 (horário de Brasília) mostra a oferta de fim de ano do TMIPRO com contagem; fora disso, os cursos com o preço normal.
+// Teste: ?fase=dez
 (function(){
-  var fim = Date.UTC(2026, 11, 1, 2, 59, 59);
-  var bloco = document.getElementById('blackpro');
+  var ini = Date.UTC(2026, 11, 15, 3, 0, 0);   // 15/12 00:00 BRT
+  var fim = Date.UTC(2027, 0, 1, 3, 0, 0);     // 01/01 00:00 BRT
+  var agora = Date.now(), q = new URLSearchParams(location.search).get('fase');
+  var dez = q === 'dez' || (q !== 'normal' && agora >= ini && agora < fim);
+  var bloco = document.getElementById('destaque-cursos');
+  [].forEach.call(bloco.querySelectorAll('[data-fase]'), function(e){ e.hidden = e.getAttribute('data-fase') !== (dez ? 'dez' : 'normal'); });
+  if (!dez) return;
+  bloco.href = 'https://respirepro.net/?utm_source=instagram&utm_medium=bio&utm_campaign=tmipro_dez26#oferta';
   function p(n){return String(n).padStart(2,'0')}
   function tique(){
-    var r = fim - Date.now();
-    if (r <= 0){ bloco.hidden = true; return; }
-    var s = Math.floor(r/1000);
+    var r = Math.max(0, fim - Date.now()), s = Math.floor(r/1000);
     document.getElementById('r-d').textContent = p(Math.floor(s/86400));
     document.getElementById('r-h').textContent = p(Math.floor(s%86400/3600));
     document.getElementById('r-m').textContent = p(Math.floor(s%3600/60));
