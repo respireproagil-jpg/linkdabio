@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mentoria TMI nos Esportes | RespirePRO</title>
+<meta name="description" content="Mentoria individual de 12 meses com as professoras da RespirePRO para aplicar o Treinamento Muscular Inspiratório em atletas.">
+<meta name="theme-color" content="#443A69">
+<link rel="icon" href="../img/tmipro.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: página de vendas em faixas alternadas (claro / roxo), coluna central de 1040px, cartões só onde há itens comparáveis */
+:root{
+  --roxo:#443A69; --roxo-fundo:#2E2650; --roxo-medio:#616194; --lilas:#ECE9F6;
+  --ouro:#FFCF70; --ouro-texto:#4A3600; --off:#F7F7F7; --branco:#FFFFFF;
+  --tinta:#221D35; --suave:#625D7C; --linha:#E3E0EC;
+  --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--off);color:var(--tinta);font-family:var(--body);font-size:17px;line-height:1.6}
+.faixa{padding-block:64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.faixa.escura{background:var(--roxo-fundo);color:var(--off)}
+.faixa.roxa{background:linear-gradient(160deg,var(--roxo) 0%,var(--roxo-fundo) 100%);color:var(--off)}
+.faixa.branca{background:var(--branco)}
+.miolo{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+.estreito{max-width:720px}
+h1,h2,h3{font-family:var(--display);line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.02em}
+h1{font-size:clamp(2.3rem,6.5vw,4rem);font-weight:800}
+h2{font-size:clamp(1.8rem,4.5vw,2.6rem);font-weight:800}
+h3{font-size:1.2rem;font-weight:700;letter-spacing:-.01em}
+p{margin:0;max-width:62ch}
+.pro{color:var(--ouro)}
+.claro .pro,.faixa:not(.escura):not(.roxa) .pro{color:#B98A1E}
+.olho{font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--roxo-medio)}
+.escura .olho,.roxa .olho{color:var(--ouro)}
+.lead{font-size:1.18rem;opacity:.88}
+
+.topo{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.marca{display:flex;align-items:center;gap:12px;font-family:var(--display);font-weight:800;font-size:1.4rem;color:inherit;text-decoration:none}
+.marca svg{width:46px;height:46px;flex:none}
+.por{font-size:.9rem;opacity:.75}
+
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+@media (max-width:820px){.hero{grid-template-columns:1fr}}
+.hero-txt{display:flex;flex-direction:column;gap:20px;min-width:0}
+.botoes{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:14px;font-weight:700;font-size:1.05rem;text-decoration:none;
+  background:var(--ouro);color:var(--roxo-fundo);border:2px solid var(--ouro);transition:transform .15s ease,background .15s ease}
+.btn:hover{transform:translateY(-2px);background:#FFD98D}
+.btn:focus-visible{outline:3px solid var(--off);outline-offset:3px}
+.faixa:not(.escura):not(.roxa) .btn:focus-visible{outline-color:var(--roxo)}
+.btn.contorno{background:transparent;color:inherit;border-color:currentColor}
+.btn.contorno:hover{background:rgba(255,255,255,.08)}
+.nota{font-size:.92rem;opacity:.75}
+
+.logo-hero{width:100%;max-width:380px;height:auto;justify-self:center;border-radius:50%;box-shadow:0 30px 60px rgba(10,6,30,.45)}
+.tela{background:var(--branco);color:var(--tinta);border-radius:28px;padding:22px;box-shadow:0 30px 60px rgba(10,6,30,.45);
+  display:flex;flex-direction:column;gap:14px;max-width:360px;width:100%;justify-self:center;border:8px solid #1b1633}
+.tela .barra{display:flex;justify-content:space-between;font-size:.8rem;color:var(--suave)}
+.campo{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--linha);border-radius:12px;padding:10px 12px;font-size:.95rem}
+.campo b{font-variant-numeric:tabular-nums}
+.resultado{background:var(--lilas);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.resultado .num{font-family:var(--display);font-size:2rem;font-weight:800;color:var(--roxo);font-variant-numeric:tabular-nums;line-height:1}
+.resultado small{color:var(--suave);font-size:.82rem}
+.chip{align-self:flex-start;font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:999px;background:#DDF3E4;color:#1F6B3A}
+
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.grade.tres{grid-template-columns:repeat(3,1fr)}
+@media (max-width:900px){.grade.tres{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}}
+.item{background:var(--branco);border:1px solid var(--linha);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.escura .item,.roxa .item{background:rgba(247,247,247,.06);border-color:rgba(247,247,247,.14)}
+.item p{color:var(--suave);font-size:.98rem}
+.escura .item p,.roxa .item p{color:rgba(247,247,247,.75)}
+.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--lilas);color:var(--roxo)}
+.escura .ico,.roxa .ico{background:rgba(255,207,112,.15);color:var(--ouro)}
+.ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+.lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 32px;margin:0;padding:0;list-style:none}
+.lista li{display:flex;gap:12px;align-items:baseline;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--linha);min-width:0}
+.lista li span:last-child{font-size:.85rem;color:var(--suave);text-align:right;flex:none;max-width:50%}
+.lista li b{font-weight:600}
+
+.passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;counter-reset:p;margin:0;padding:0;list-style:none}
+.passos li{display:flex;flex-direction:column;gap:6px;counter-increment:p}
+.passos li::before{content:counter(p);font-family:var(--display);font-weight:800;font-size:2.2rem;color:var(--ouro);line-height:1}
+
+.oferta{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+@media (max-width:820px){.oferta{grid-template-columns:1fr}}
+.cartao-preco{background:var(--branco);color:var(--tinta);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:14px;box-shadow:0 24px 50px rgba(10,6,30,.35)}
+.preco{font-family:var(--display);font-weight:800;font-size:3.2rem;line-height:1;color:var(--roxo);font-variant-numeric:tabular-nums}
+.preco small{font-size:1rem;font-weight:600;color:var(--suave);font-family:var(--body)}
+.preco .x{font-size:1.4rem;font-family:var(--display);font-weight:800;color:var(--roxo);margin-right:2px}
+.avista{font-size:1rem;color:var(--suave);margin-top:-6px}
+.cartao-preco ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.cartao-preco li{display:flex;gap:10px}
+.cartao-preco li::before{content:"✓";color:#B98A1E;font-weight:800}
+.cartao-preco .btn{justify-content:center;background:var(--roxo);color:var(--ouro);border-color:var(--roxo)}
+.cartao-preco .btn:hover{background:var(--roxo-fundo)}
+.cartao-preco .btn:focus-visible{outline-color:var(--roxo)}
+.selo{display:flex;gap:14px;align-items:center;font-size:.95rem}
+.selo svg{width:48px;height:48px;flex:none;color:var(--ouro)}
+
+.profs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:640px){.profs{grid-template-columns:1fr}}
+
+details{border-bottom:1px solid var(--linha);padding:16px 0}
+details summary{cursor:pointer;font-weight:700;font-size:1.05rem;list-style:none;display:flex;justify-content:space-between;gap:12px}
+details summary::after{content:"+";color:var(--roxo-medio);font-size:1.4rem;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin-top:8px;color:var(--suave)}
+details summary:focus-visible{outline:2px solid var(--roxo);outline-offset:4px;border-radius:4px}
+
+footer.faixa{padding-block:32px;font-size:.9rem}
+footer .miolo{flex-direction:row;justify-content:space-between;flex-wrap:wrap;gap:12px;opacity:.8}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}.btn:hover{transform:none}}
+
+.leque{position:relative;height:420px;max-width:400px;width:100%;justify-self:center}
+.leque img{position:absolute;top:0;width:58%;border-radius:10px;box-shadow:0 26px 50px rgba(10,6,30,.5)}
+.leque img:nth-child(1){left:0;top:40px;transform:rotate(-7deg)}
+.leque img:nth-child(2){left:21%;top:0;z-index:2}
+.leque img:nth-child(3){right:0;top:40px;transform:rotate(7deg)}
+@media (max-width:820px){.leque{height:330px;max-width:320px}}
+.livro{display:flex;flex-direction:column;gap:14px}
+.livro img{width:130px;height:auto;border-radius:8px;box-shadow:0 14px 30px rgba(10,6,30,.25)}
+.livro ul{margin:6px 0 0;padding-left:18px;color:var(--suave);font-size:.95rem}
+.livro .val{font-size:.9rem;color:var(--suave)}
+.conta{display:flex;flex-direction:column;gap:6px;font-size:1rem}
+.conta div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--linha);padding:6px 0}
+.conta s{color:var(--suave)}
+.econ{align-self:flex-start;background:#DDF3E4;color:#1F6B3A;font-weight:800;font-size:.9rem;padding:6px 12px;border-radius:999px}
+
+.foto-hero{width:100%;max-width:400px;justify-self:center;border-radius:28px;box-shadow:0 30px 60px rgba(10,6,30,.45);aspect-ratio:4/5;object-fit:cover}
+</style>
+</head>
+<body>
+<header class="faixa roxa">
+  <div class="miolo">
+    <div class="topo">
+      <a class="marca" href="#"><img src="../img/tmipro.webp" alt="" width="46" height="46" style="border-radius:50%;flex:none;background:#fff"><span>Mentoria TMI<span class="pro">PRO</span> nos Esportes</span></a>
+      <span class="por">por Respire<span class="pro">PRO</span></span>
+    </div>
+    <div class="hero">
+      <div class="hero-txt">
+        <span class="olho">Mentoria individual · 12 meses</span>
+        <h1>Leve o TMI para o atleta com quem já faz isso na prática.</h1>
+        <p class="lead">Um ano de acompanhamento individual com a Prof. Ana e a Prof. Christiane para avaliar, prescrever e montar o seu serviço de Treinamento Muscular Inspiratório no esporte.</p>
+        <div class="botoes">
+          <a class="btn" href="#oferta" data-link="mentoria-hero">Quero a mentoria <span aria-hidden="true">→</span></a>
+        </div>
+        <span class="nota">12x de R$ 361,67 · acompanhamento por 12 meses · garantia de 7 dias</span>
+      </div>
+      <img class="foto-hero" src="../img/professoras.webp" alt="Prof. Ana Carolina Bini e Prof. Christiane Riedi Daniel" width="400" height="500">
+    </div>
+  </div>
+</header>
+
+<section class="faixa">
+  <div class="miolo estreito">
+    <span class="olho">Para quem é</span>
+    <h2>Para o fisio que quer trabalhar com atletas e equipes.</h2>
+    <p>Corredores, ciclistas, nadadores, jogadores e quem treina por performance. O atleta não é um paciente qualquer: a avaliação, a carga e o momento da temporada mudam a conduta. Na mentoria, você tem as professoras do seu lado para decidir caso a caso e transformar isso em um serviço.</p>
+  </div>
+</section>
+
+<section class="faixa branca">
+  <div class="miolo">
+    <span class="olho">O que vem na mentoria</span>
+    <h2>Acompanhamento de verdade, por um ano.</h2>
+    <div class="grade" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr))">
+      <div class="item"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M15 15c3 0 6 1.5 6 4.5"/></svg></span><h3>Encontros individuais</h3><p>Encontros online só com você e as professoras, ao longo de 12 meses.</p></div>
+      <div class="item"><span class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><h3>Análise dos seus casos</h3><p>Você traz os seus atletas e discutimos avaliação, prescrição e progressão de cada um.</p></div>
+      <div class="item"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v7"/><path d="M12 10c-2 0-3 2-5 2s-3 3-3 6 1 3 3 3 4-2 5-5"/><path d="M12 10c2 0 3 2 5 2s3 3 3 6-1 3-3 3-4-2-5-5"/></svg></span><h3>Curso TMI<span class="pro">PRO</span> completo</h3><p>Mais de 90 aulas em 10 módulos, com o módulo de esporte, o app TMI<span class="pro">PRO</span> e certificado.</p></div>
+      <div class="item"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h16v12H4z"/><path d="M9 7V5h6v2"/><path d="M4 12h16"/></svg></span><h3>Assessoria de TMI</h3><p>Como montar, precificar e vender o seu serviço de TMI para atletas, assessorias e equipes.</p></div>
+      <div class="item"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5"/></svg></span><h3>Grupo de WhatsApp</h3><p>Canal direto com as professoras para tirar dúvidas entre um encontro e outro.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="faixa escura">
+  <div class="miolo">
+    <span class="olho">Como funciona</span>
+    <h2>Do primeiro atleta ao serviço rodando.</h2>
+    <ol class="passos">
+      <li><h3>Diagnóstico</h3><p>Entendemos onde você está, quem você atende e aonde quer chegar no esporte.</p></li>
+      <li><h3>Prática guiada</h3><p>Você estuda no TMI<span class="pro">PRO</span>, aplica nos seus atletas e traz os casos para os encontros.</p></li>
+      <li><h3>Serviço próprio</h3><p>Com a assessoria de TMI, você organiza e oferece o serviço para atletas e equipes.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="faixa roxa" id="oferta">
+  <div class="miolo oferta">
+    <div class="hero-txt">
+      <span class="olho">Inscrição</span>
+      <h2>Um ano ao lado das professoras.</h2>
+      <p class="lead">Depois da compra, a nossa equipe entra em contato para agendar o primeiro encontro.</p>
+      <div class="selo"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="24" cy="24" r="20"/><path d="M16 24l6 6 10-12"/></svg><span><b>Garantia de 7 dias.</b> Se não for para você, devolvemos o valor pago.</span></div>
+    </div>
+    <div class="cartao-preco">
+      <span class="olho">Mentoria TMI<span class="pro">PRO</span> nos Esportes · 12 meses</span>
+      <span class="preco"><span class="x">12x</span> R$ 361,67</span>
+      <span class="avista">ou R$ 3.497 à vista</span>
+      <ul>
+        <li>Encontros individuais por 12 meses</li>
+        <li>Análise dos seus casos e atletas</li>
+        <li>Curso TMIPRO completo e app</li>
+        <li>Assessoria de TMI para montar seu serviço</li>
+        <li>Grupo de WhatsApp com as professoras</li>
+      </ul>
+      <a class="btn" href="https://pay.kiwify.com.br/91CGG0C" data-link="mentoria-checkout" target="_blank" rel="noopener">Quero a mentoria <span aria-hidden="true">→</span></a>
+      <a class="btn" style="justify-content:center;background:transparent;color:var(--roxo);border-color:var(--roxo)" href="https://wa.me/554299647090?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20a%20Mentoria%20TMI%20nos%20Esportes." data-link="mentoria-whatsapp" target="_blank" rel="noopener">Tirar dúvida no WhatsApp</a>
+      <span class="nota" style="text-align:center">Pagamento seguro pela Kiwify</span>
+    </div>
+  </div>
+</section>
+
+<section class="faixa branca">
+  <div class="miolo">
+    <span class="olho">Suas mentoras</span>
+    <h2>Quem atende, pesquisa e ensina TMI.</h2>
+    <div class="profs">
+      <div class="item"><h3>Profª Dra. Ana Carolina Dorigoni Bini</h3><p>Fisioterapeuta respiratória, professora e mentora. Criadora do TMI<span class="pro">PRO</span> e do Atualiza<span class="pro">PRO</span>.</p></div>
+      <div class="item"><h3>Profª Dra. Christiane Riedi Daniel</h3><p>Fisioterapeuta respiratória, professora e mentora. Criadora do TMI<span class="pro">PRO</span> e do Atualiza<span class="pro">PRO</span>.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="faixa">
+  <div class="miolo estreito">
+    <span class="olho">Perguntas frequentes</span>
+    <h2>Dúvidas comuns</h2>
+    <div>
+      <details><summary>Preciso já ter feito o TMIPRO?</summary><p>Não. O curso TMI<span class="pro">PRO</span> completo já vem na mentoria, e você estuda no seu ritmo enquanto os encontros acontecem.</p></details>
+      <details><summary>Os encontros são ao vivo?</summary><p>Sim, online e individuais, com horário combinado com você.</p></details>
+      <details><summary>Já sou aluno do TMIPRO. Tenho condição especial?</summary><p>Fale com o suporte pelo WhatsApp antes de comprar.</p></details>
+      <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. Pedimos o reembolso pela Kiwify e você recebe o valor de volta.</p></details>
+    </div>
+    <div class="botoes"><a class="btn" href="#oferta" style="background:var(--roxo);color:var(--ouro);border-color:var(--roxo)">Quero a mentoria <span aria-hidden="true">→</span></a></div>
+  </div>
+</section>
+
+<footer class="faixa escura">
+  <div class="miolo"><span>Mentoria TMI<span class="pro">PRO</span> nos Esportes · Respire<span class="pro">PRO</span> · @respire.pro</span><span>Suporte: WhatsApp (42) 9 9964-7090</span></div>
+</footer>
+</body>
+</html>
