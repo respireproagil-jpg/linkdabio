@@ -94,6 +94,15 @@ section{display:flex;flex-direction:column;gap:10px;scroll-margin-top:16px}
 
 .btn.principal{background:linear-gradient(135deg,var(--roxo-medio),var(--roxo));border-color:rgba(255,207,112,.45)}
 .btn.principal .ico{background:var(--ouro);color:var(--roxo-fundo)}
+.ico.logo,.btn.principal .ico.logo{background:#fff;overflow:hidden;padding:0}
+.ico.logo img{width:44px;height:44px;object-fit:cover;display:block}
+.ico.capa,.ico.capas{background:#fff;overflow:hidden;padding:0}
+.ico.capa{width:58px;height:82px;border-radius:6px;box-shadow:0 6px 14px -6px rgba(0,0,0,.5)}
+.ico.capa img{width:58px;height:82px;object-fit:cover;object-position:top;display:block}
+.ico.capas{width:96px;height:82px;background:none;position:relative;border-radius:0}
+.ico.capas img{position:absolute;top:0;width:58px;height:82px;object-fit:cover;object-position:top;border-radius:6px;box-shadow:0 6px 14px -6px rgba(0,0,0,.55)}
+.ico.capas img:nth-child(1){left:0}.ico.capas img:nth-child(2){left:19px}.ico.capas img:nth-child(3){left:38px}
+
 
 .grade{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .grade .btn{flex-direction:column;align-items:flex-start;gap:10px;padding:14px}
@@ -163,12 +172,12 @@ footer b{color:var(--ouro);font-weight:600}
   <section id="cursos" aria-labelledby="t-cursos">
     <h2 class="secao" id="t-cursos">Cursos</h2>
     <a class="btn principal" href="https://respirepro.net/?utm_source=instagram&amp;utm_medium=bio&amp;utm_campaign=tmipro#tmipro" data-link="tmipro" target="_blank" rel="noopener">
-      <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v7"/><path d="M12 10c-2 0-3 2-5 2s-3 3-3 6 1 3 3 3 4-2 5-5"/><path d="M12 10c2 0 3 2 5 2s3 3 3 6-1 3-3 3-4-2-5-5"/></svg></span>
+      <span class="ico logo"><img src="img/tmipro.webp" alt="" width="44" height="44"></span>
       <span class="txt"><b>TMIPRO</b><small>Treinamento Muscular Inspiratório: +90 aulas em 10 módulos, com certificado</small><em class="tag">App incluso</em></span>
       <span class="seta" aria-hidden="true">→</span>
     </a>
     <a class="btn" href="https://respirepro.net/atualizapro/" data-link="atualizapro" target="_blank" rel="noopener">
-      <span class="ico"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/><path d="M9 12l2 2 4-4"/></svg></span>
+      <span class="ico logo"><img src="img/atualizapro.webp" alt="" width="44" height="44"></span>
       <span class="txt"><b>AtualizaPRO</b><small>Atualização contínua em fisioterapia respiratória e reabilitação pulmonar</small><em class="tag">App incluso</em></span>
       <span class="seta" aria-hidden="true">→</span>
     </a>
@@ -177,17 +186,17 @@ footer b{color:var(--ouro);font-weight:600}
   <section id="apps" aria-labelledby="t-apps">
     <h2 class="secao" id="t-apps">Apps</h2>
     <a class="btn" href="https://kineproapp.com.br/assinar" data-link="kinepro" target="_blank" rel="noopener">
-      <span class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v3h6V3"/><path d="M9 12h6M9 16h4"/></svg></span>
+      <span class="ico logo"><img src="img/kinepro.png" alt="" width="44" height="44"></span>
       <span class="txt"><b>KinePRO</b><small>Prontuário do fisioterapeuta na nuvem</small><em class="tag">30 dias grátis</em></span>
       <span class="seta" aria-hidden="true">→</span>
     </a>
     <a class="btn" href="pedipro/" data-link="pedipro" target="_blank" rel="noopener">
-      <span class="ico" style="background:#fff;overflow:hidden"><img src="pedipro/logo-pedipro.png" alt="" width="44" height="44" style="width:44px;height:44px;object-fit:cover"></span>
+      <span class="ico logo"><img src="pedipro/logo-pedipro.png" alt="" width="44" height="44"></span>
       <span class="txt"><b>PediPRO</b><small>App para fisioterapeutas de pediatria: 10 jogos de sopro e avaliações</small><em class="tag">12x de R$ 20,37</em></span>
       <span class="seta" aria-hidden="true">→</span>
     </a>
     <a class="btn" href="calculapro/" data-link="calculapro" target="_blank" rel="noopener">
-      <span class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8"/><path d="M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h2M12 18h2"/><path d="M16 14v5"/></svg></span>
+      <span class="ico logo"><img src="calculapro/logo-calculapro.png" alt="" width="44" height="44"></span>
       <span class="txt"><b>CalculaPRO</b><small>Calculadoras dos testes respiratórios e funcionais: previsto, classificação e referências</small><em class="tag">12x de R$ 6,93</em></span>
       <span class="seta" aria-hidden="true">→</span>
     </a>
@@ -197,19 +206,19 @@ footer b{color:var(--ouro);font-weight:600}
     <h2 class="secao" id="t-ebooks">Ebooks</h2>
     <div class="grade">
       <a class="btn" href="https://pagina-ebook-tmi.vercel.app" data-link="ebook-principios" target="_blank" rel="noopener">
-        <span class="ico"><svg viewBox="0 0 24 24"><path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h5M9 13h5"/></svg></span>
+        <span class="ico capa"><img src="img/capa-principios.jpg" alt="" width="44" height="44"></span>
         <span class="txt"><b>Princípios Básicos do TMI</b><small>R$ 27 ou 6x de R$ 5,07</small></span>
       </a>
       <a class="btn" href="https://pagina-ebook-tmi.vercel.app/idoso/?utm_source=instagram&amp;utm_medium=bio&amp;utm_campaign=ebook-tmi-idoso" data-link="ebook-idosos" target="_blank" rel="noopener">
-        <span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="6" r="2.5"/><path d="M12 9v6l-3 6M12 15l3 6"/><path d="M17 11v10"/></svg></span>
+        <span class="ico capa"><img src="img/capa-idoso.jpg" alt="" width="44" height="44"></span>
         <span class="txt"><b>TMI no Idoso – Edição 2026</b><small>De R$ 69,90 por R$ 47 ou 11x de R$ 5,22</small></span>
       </a>
       <a class="btn" href="https://ebook-sarcopenia-respiratoria.vercel.app" data-link="ebook-sarcopenia" target="_blank" rel="noopener">
-        <span class="ico"><svg viewBox="0 0 24 24"><path d="M4 18h16"/><path d="M7 18V9M12 18V5M17 18v-6"/></svg></span>
+        <span class="ico capa"><img src="img/capa-sarcopenia.jpg" alt="" width="44" height="44"></span>
         <span class="txt"><b>Sarcopenia Respiratória – Edição 2026</b><small>Como diagnosticar · ebook</small></span>
       </a>
       <a class="btn" href="https://pay.kiwify.com.br/Xxv3Plh" data-link="combo-ebooks" target="_blank" rel="noopener">
-        <span class="ico"><svg viewBox="0 0 24 24"><path d="M4 6h7v14H4zM13 6h7v14h-7z"/><path d="M8 3h8"/></svg></span>
+        <span class="ico capas"><img src="img/capa-principios.jpg" alt=""><img src="img/capa-idoso.jpg" alt=""><img src="img/capa-sarcopenia.jpg" alt=""></span>
         <span class="txt"><b>Combo Ebooks PRO: os 3 ebooks</b><small>Princípios + Idoso + Sarcopenia · R$ 77 (economize R$ 26,90)</small></span>
       </a>
     </div>
